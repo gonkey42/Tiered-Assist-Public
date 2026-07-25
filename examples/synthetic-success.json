@@ -1,0 +1,12 @@
+{
+  "request": {
+    "request_id": "10000000-0000-4000-8000-000000000001",
+    "satellite_id": "assist_satellite.synthetic",
+    "action": "prompt",
+    "text": "Return the synthetic completion message."
+  },
+  "terminal_result": {
+    "spoken_summary": "The synthetic request completed.",
+    "card_text": "Synthetic completion"
+  }
+}

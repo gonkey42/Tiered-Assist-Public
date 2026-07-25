@@ -1,0 +1,12 @@
+{
+  "domain": "tiered_assist",
+  "name": "Tiered Assist",
+  "codeowners": ["@gonkey42"],
+  "config_flow": true,
+  "dependencies": ["conversation"],
+  "documentation": "https://github.com/gonkey42/Tiered-Assist-Public",
+  "integration_type": "service",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.2.0"
+}

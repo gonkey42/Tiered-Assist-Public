@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {
+    "startup_failure": {
+      "format": "{\"category\":\"uvicorn_startup_failure\"}%(message).0s"
+    }
+  },
+  "handlers": {
+    "broker": {
+      "class": "logging.handlers.RotatingFileHandler",
+      "formatter": "startup_failure",
+      "filename": "@@HOME@@/Library/Logs/TieredAssistBroker/broker.jsonl",
+      "maxBytes": 5242880,
+      "backupCount": 3,
+      "encoding": "utf-8",
+      "delay": true
+    }
+  },
+  "loggers": {
+    "uvicorn": {
+      "handlers": [
+        "broker"
+      ],
+      "level": "WARNING",
+      "propagate": false
+    },
+    "uvicorn.error": {
+      "level": "WARNING"
+    },
+    "uvicorn.access": {
+      "level": "WARNING"
+    }
+  }
+}

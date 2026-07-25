@@ -1,0 +1,74 @@
+name: Installation failure
+description: Report a sanitized Tiered Assist installation or acceptance failure
+title: "[Installation]: "
+labels:
+  - installation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing this early Mac-first release.
+        Do not post secrets, bearer tokens, credentials, private hostnames,
+        IP addresses, usernames, personal paths, or personal request content.
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      placeholder: "Example: macOS 27.0"
+    validations:
+      required: true
+  - type: input
+    id: home-assistant-version
+    attributes:
+      label: Home Assistant version
+      placeholder: "Example: 2026.7.2"
+    validations:
+      required: true
+  - type: input
+    id: tiered-assist-commit
+    attributes:
+      label: Tiered Assist commit
+      description: Run `git rev-parse HEAD` in the public checkout.
+    validations:
+      required: true
+  - type: dropdown
+    id: installation-path
+    attributes:
+      label: Installation path
+      options:
+        - Manual installation
+        - ChatGPT with Codex
+    validations:
+      required: true
+  - type: input
+    id: failed-step
+    attributes:
+      label: Failed step
+      description: Name the exact numbered installation or acceptance step.
+    validations:
+      required: true
+  - type: textarea
+    id: sanitized-output
+    attributes:
+      label: Sanitized output
+      description: |
+        Paste only the minimum output needed to identify the failure.
+        Remove secrets, tokens, credentials, private hostnames, IP addresses,
+        usernames, personal paths, entity names, and request or response text.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected-and-observed
+    attributes:
+      label: Expected and observed behavior
+      description: Describe what you expected and what happened without private data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy-confirmation
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed every secret, token, credential, private hostname, personal path, and personal request.
+          required: true

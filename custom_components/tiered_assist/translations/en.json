@@ -1,0 +1,32 @@
+{
+  "title": "Tiered Assist",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Tiered Assist",
+        "description": "Credentials are stored in Home Assistant's .storage directory and are included in Home Assistant backups.",
+        "data": {
+          "downstream_agent_id": "Downstream conversation agent ID",
+          "broker_base_url": "Broker base URL",
+          "broker_token": "Broker shared token"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Tiered Assist",
+        "description": "Credentials are stored in Home Assistant's .storage directory and are included in Home Assistant backups.",
+        "data": {
+          "downstream_agent_id": "Downstream conversation agent ID",
+          "broker_base_url": "Broker base URL",
+          "broker_token": "Broker shared token"
+        }
+      }
+    },
+    "error": {
+      "invalid_config": "The complete Tiered Assist configuration is invalid."
+    },
+    "abort": {
+      "single_instance_allowed": "Tiered Assist is already configured.",
+      "reconfigure_successful": "Tiered Assist was reconfigured successfully."
+    }
+  }
+}

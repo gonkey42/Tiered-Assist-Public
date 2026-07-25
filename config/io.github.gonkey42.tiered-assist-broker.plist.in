@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>io.github.gonkey42.tiered-assist-broker</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/env</string>
+    <string>-u</string>
+    <string>CODEX_HOME_ASSISTANT_TOKEN</string>
+    <string>@@INSTALL_ROOT@@/.venv/bin/python</string>
+    <string>-m</string>
+    <string>uvicorn</string>
+    <string>tiered_assist_broker.app:create_app</string>
+    <string>--factory</string>
+    <string>--host</string>
+    <string>127.0.0.1</string>
+    <string>--port</string>
+    <string>8771</string>
+    <string>--workers</string>
+    <string>1</string>
+    <string>--no-access-log</string>
+    <string>--no-proxy-headers</string>
+    <string>--limit-concurrency</string>
+    <string>32</string>
+    <string>--backlog</string>
+    <string>64</string>
+    <string>--timeout-keep-alive</string>
+    <string>5</string>
+    <string>--timeout-graceful-shutdown</string>
+    <string>10</string>
+    <string>--log-config</string>
+    <string>@@INSTALL_ROOT@@/config/uvicorn-logging.json</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>@@INSTALL_ROOT@@</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>TIERED_ASSIST_HA_CALLBACK_URL</key>
+    <string>@@HA_CALLBACK_URL@@</string>
+    <key>TIERED_ASSIST_SHARED_TOKEN_FILE</key>
+    <string>@@TOKEN_FILE@@</string>
+    <key>TIERED_ASSIST_CODEX_EXECUTABLE</key>
+    <string>/opt/homebrew/bin/codex</string>
+    <key>TIERED_ASSIST_CODEX_CWD</key>
+    <string>@@HOME@@</string>
+  </dict>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>LimitLoadToSessionType</key>
+  <string>Aqua</string>
+  <key>Umask</key>
+  <integer>63</integer>
+  <key>StandardOutPath</key>
+  <string>/dev/null</string>
+  <key>StandardErrorPath</key>
+  <string>/dev/null</string>
+</dict>
+</plist>

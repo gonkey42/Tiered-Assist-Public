@@ -1,0 +1,23 @@
+.venv/
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+!config/broker.env.example
+*.token
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+*.jsonl
+config/uvicorn-logging.json
+Library/Application Support/TieredAssistBroker/
+Library/Logs/TieredAssistBroker/
